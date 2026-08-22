@@ -1,0 +1,28 @@
+{
+  "name": "@finance/icons",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "clean-icons": "rimraf src/components",
+    "generate-icons": "pnpm clean-icons && svgr --icon --typescript --filename-case kebab --svg-props width=24,height=24 --replace-attr-values \"#000=currentColor,#fff=currentColor\" --out-dir src/components svgs"
+  },
+  "exports": {
+    "default": "./src/components/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.13.1",
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@svgr/cli": "^8.1.0",
+    "@types/react": "^19.2.18",
+    "rimraf": "^6.1.3",
+    "typescript": "^7.0.2"
+  }
+}
