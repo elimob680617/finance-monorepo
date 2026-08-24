@@ -1,6 +1,51 @@
+// {
+//   "compilerOptions": {
+//     // Type checking
+//     "strict": true, // enables all strict flags below
+//     "noUncheckedIndexedAccess": true, // arr[i] is T | undefined
+//     "noImplicitOverride": true,
+//     "exactOptionalPropertyTypes": true,
+//     // Modules
+//     "module": "ESNext",
+//     "moduleResolution": "Bundler", // or "NodeNext" for Node projects
+//     "esModuleInterop": true,
+//     "forceConsistentCasingInFileNames": true,
+//     "resolveJsonModule": true,
+//     // Emit
+//     "target": "ES2022",
+//     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+//     "isolatedModules": true, // required for swc/esbuild/babel transpilers
+//     "skipLibCheck": true,
+//     "noEmit": true,
+//     // Next.js specific (since you work with Next.js)
+//     "jsx": "react-jsx",
+//     "incremental": true,
+//     "plugins": [
+//       {
+//         "name": "next"
+//       }
+//     ],
+//     // Paths
+//     "paths": {
+//       "@/*": ["./src/*"],
+//       "@finance/icons": ["/packages/icons/src/components/index.ts"],
+//       "@repo/ui": ["/packages/ui"]
+//     },
+//     "allowJs": true
+//   },
+//   "include": [
+//     "next-env.d.ts",
+//     "**/*.ts",
+//     "**/*.tsx",
+//     ".next/types/**/*.ts",
+//     ".next/dev/types/**/*.ts",
+//     "**/*.mts"
+//   ],
+//   "exclude": ["node_modules"]
+// }
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "es2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -19,7 +64,7 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"],
+      "@/*": ["./src/*"],
       "@finance/icons": ["/packages/icons/src/components/index.ts"]
     }
   },
@@ -28,8 +73,8 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "icons/icon-template.tsx",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-tse-bg: #0b0f14;
+  --color-tse-surface: #111821;
+  --color-tse-card: #151e29;
+  --color-tse-card2: #1a2432;
+  --color-tse-border: #223041;
+  --color-tse-border2: #2c3d53;
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a3a4d #111821;
+    box-sizing: border-box;
+    border: 0 solid;
+    margin: 0;
+    padding: 0;
+    ::-webkit-scrollbar-thumb {
+      background: #244059;
+      border-radius: 8px;
+    }
+  }
+  body {
+    font-family: var(--font-yekan);
+    background: var(--color-tse-bg);
+    color: #e8edf4;
+  }
+  :lang(en) {
+    font-family: var(--font-inter);
+  }
+  .skeleton *:not(:has(*)) {
+    @apply !animate-pulse rounded-md !bg-gray-700 !text-gray-700;
+  }
+}
+
+@layer utilities {
+  .ltr {
+    direction: ltr;
+  }
+  .rtl {
+    direction: rtl;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-teal-400 to-teal-200 bg-clip-text text-transparent;
+  }
+  .card-gradient {
+    @apply from-tse-card to-tse-card2 bg-gradient-to-br;
+  }
+}
+
+@layer components {
+  .fi-card {
+    @apply rounded-[18px] border border-gray-700 bg-gray-900 p-3;
+  }
+  .fi-table th {
+    font-size: 11px;
+    color: #7f93a7;
+    text-align: center;
+    border-bottom: 1px solid #1d3046;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .fi-table td {
+    border-bottom: 1px solid #152538;
+    font-size: 13.3px;
+    text-align: center;
+  }
+}

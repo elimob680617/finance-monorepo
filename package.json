@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/package.json",
   "name": "finance-turborepo",
   "private": true,
   "scripts": {
