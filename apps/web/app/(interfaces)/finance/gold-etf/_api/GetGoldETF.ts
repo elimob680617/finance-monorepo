@@ -1,10 +1,10 @@
-import { readData } from "@/core/http-service";
+import { readData } from '@/core/http-service';
 import {
   GoldETFMarketDataTableList,
   GoldETFPriceListType,
   GoldPlatformDataTableList,
-} from "../_types/gold-etf.interface";
-import { useQuery } from "@tanstack/react-query";
+} from '../_types/gold-etf.interface';
+import { useQuery } from '@tanstack/react-query';
 
 type GetMarketDataTableOptions = {
   param: {
@@ -21,11 +21,9 @@ const getGoldETFMarketDataTable = ({
   return readData(url);
 };
 
-export const useGoldETFMarketDataTable = ({
-  param,
-}: GetMarketDataTableOptions) => {
+export const useGoldETFMarketDataTable = ({ param }: GetMarketDataTableOptions) => {
   const { data } = useQuery({
-    queryKey: ["goldETF"],
+    queryKey: ['goldETF'],
     queryFn: () => getGoldETFMarketDataTable({ param }),
   });
 
@@ -40,7 +38,7 @@ const getGoldETFPrice = (): Promise<GoldETFPriceListType> => {
 
 export const useGoldETFPriceList = () => {
   const { data } = useQuery({
-    queryKey: ["goldETFPrice"],
+    queryKey: ['goldETFPrice'],
     queryFn: () => getGoldETFPrice(),
   });
   return { data };
@@ -49,13 +47,13 @@ export const useGoldETFPriceList = () => {
 // Gold Platform Data Table Api
 
 const getGoldETFPlatformDataTable = (): Promise<GoldPlatformDataTableList> => {
-  const url = "/commodities/gold/platforms";
+  const url = '/commodities/gold/platforms';
   return readData(url);
 };
 
 export const useGoldPlatformList = () => {
   const { data } = useQuery({
-    queryKey: ["goldPlatforms"],
+    queryKey: ['goldPlatforms'],
     queryFn: () => getGoldETFPlatformDataTable(),
   });
 

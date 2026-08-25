@@ -39,6 +39,7 @@ interface DataTableProps<TData, TValue> {
   emptyMessage?: string;
   /** Number of rows per page (default 10). */
   pageSize?: number;
+  isSkeleton?: boolean;
 }
 
 /**
@@ -76,6 +77,7 @@ export function DataTable<TData, TValue>({
   isLoading = false,
   emptyMessage = 'اطلاعاتی برای نمایش وجود ندارد.',
   pageSize = 6,
+  isSkeleton = false,
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -140,7 +142,7 @@ export function DataTable<TData, TValue>({
               ))}
             </thead>
             <tbody>
-              {isLoading ? (
+              {isSkeleton ? (
                 <SkeletonRows columnCount={columns.length} rowCount={pageSize} />
               ) : table.getRowModel().rows.length ? (
                 table.getRowModel().rows.map((row) => (
@@ -157,17 +159,20 @@ export function DataTable<TData, TValue>({
                     ].join(' ')}
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <td key={cell.id} className="px-4 py-3 text-slate-700 dark:text-slate-200">
+                      <td
+                        key={cell.id}
+                        className={`px-4 py-3 text-slate-700 dark:text-slate-200 ${isSkeleton} ? 'skeleton' : ''`}
+                      >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>
                     ))}
                   </tr>
                 ))
               ) : (
-                <tr className="skeleton">
+                <tr>
                   <td
                     colSpan={columns.length}
-                    className="h-60 px-4 text-slate-500 dark:text-slate-400"
+                    className={`h-60 px-4 text-slate-500 dark:text-slate-400`}
                   >
                     {emptyMessage}
                   </td>

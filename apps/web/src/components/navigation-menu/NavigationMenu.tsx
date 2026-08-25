@@ -1,47 +1,46 @@
-"use client";
+'use client';
 
-import Sidebar from "@/components/sidebar/sidebar";
-import Tabs from "@/components/tabs/tabs";
-import { Tab } from "@/interfaces/tab.type";
-import Link from "next/link";
-import React from "react";
-import { usePathname } from "next/navigation";
+import Sidebar from '@/components/sidebar/sidebar';
+import Tabs from '@/components/tabs/tabs';
+import { Tab } from '@/interfaces/tab.type';
+import Link from 'next/link';
+import React from 'react';
+import { usePathname } from 'next/navigation';
 
 const navItems: Tab[] = [
   {
     id: 1,
-    label: "نبض بازار",
-    link: "/finance",
+    label: 'نبض بازار',
+    link: '/finance',
   },
   {
     id: 2,
-    label: "پرتفوی من",
-    link: "/finance/portfo",
+    label: 'پرتفوی من',
+    link: '/finance/portfo',
   },
   {
     id: 3,
-    label: "طلا • ETF",
-    link: "/finance/gold-etf",
+    label: 'طلا • ETF',
+    link: '/finance/gold-etf',
   },
   {
     id: 4,
-    label: "نقره",
-    link: "/finance/silver",
+    label: 'نقره',
+    link: '/finance/silver',
   },
   {
     id: 5,
-    label: "ارز / FX",
-    link: "/finance/currency",
+    label: 'ارز / FX',
+    link: '/finance/currency',
   },
 ];
 
 const NavigationMenu = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
-  console.log(pathname, "pathNAme")
 
   return (
     <div className="mx-auto w-full">
-      <div className="sticky top-[97px] z-40 border-b border-gray-700 backdrop-blur-xl lg:top-[105px]">
+      <div className="sticky top-22.5 z-40 border-b border-gray-700 backdrop-blur-xl lg:top-24">
         <div className="flex flex-wrap items-center gap-2 px-4 py-2 text-[12.6px] lg:px-6">
           {/* Tab */}
           <Tabs pathname={pathname} navItems={navItems} />
@@ -69,7 +68,7 @@ const NavigationMenu = ({ children }: { children: React.ReactNode }) => {
               <Link
                 href={`${navItem.link}`}
                 key={`nav-${navItem.id}`}
-                className={`${isActive ? "nav-active text-sky-300" : ""} flex flex-col items-center gap-1 rounded-xl px-3 py-1`}
+                className={`${isActive ? 'nav-active text-sky-300' : ''} flex flex-col items-center gap-1 rounded-xl px-3 py-1`}
               >
                 {navItem.label}
               </Link>

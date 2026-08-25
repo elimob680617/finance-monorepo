@@ -1,59 +1,57 @@
-"use client";
+'use client';
 
-import { type Sidebar as SidebarType } from "@/interfaces/sidebar.types";
+import { type Sidebar as SidebarType } from '@/interfaces/sidebar.types';
 
-import React from "react";
-import { SidebarProps } from "./sidebar.types";
-import Link from "next/link";
+import React from 'react';
+import { SidebarProps } from './sidebar.types';
+import Link from 'next/link';
 
 const navItems: SidebarType[] = [
   {
-    icon: "layout-grid",
-    label: "Dashboard",
+    icon: 'layout-grid',
+    label: 'Dashboard',
     subItems: [
       {
         id: 1,
-        label: "نبض بازار",
-        link: "/finance",
+        label: 'نبض بازار',
+        link: '/finance',
       },
       {
         id: 2,
-        label: "پرتفوی من",
-        link: "/finance/portfo/",
+        label: 'پرتفوی من',
+        link: '/finance/portfo/',
       },
     ],
   },
   {
-    icon: "wallet",
-    label: "Wallet",
+    icon: 'wallet',
+    label: 'Wallet',
     subItems: [
-      { id: 3, label: "طلا • ETF", link: "/finance/gold-etf" },
+      { id: 3, label: 'طلا • ETF', link: '/finance/gold-etf' },
       {
         id: 4,
-        label: "نقره",
-        link: "/finance/silver",
+        label: 'نقره',
+        link: '/finance/silver',
       },
       {
         id: 5,
-        label: "ارز / FX",
-        link: "/finance/currency",
+        label: 'ارز / FX',
+        link: '/finance/currency',
       },
     ],
   },
-  { icon: "trending-up", label: "Analytics" },
-  { icon: "credit-card", label: "Cards" },
-  { icon: "repeat", label: "Transactions", badge: 3 },
-  { icon: "pie-chart", label: "Reports" },
-  { icon: "users", label: "Team" },
-  { icon: "settings", label: "Settings" },
+  { icon: 'trending-up', label: 'Analytics' },
+  { icon: 'credit-card', label: 'Cards' },
+  { icon: 'repeat', label: 'Transactions', badge: 3 },
+  { icon: 'pie-chart', label: 'Reports' },
+  { icon: 'users', label: 'Team' },
+  { icon: 'settings', label: 'Settings' },
 ];
-
-
 
 const Sidebar: React.FC<SidebarProps> = ({ pathname }) => {
   return (
-    <aside className="hidden w-[242px] shrink-0 xl:block">
-      <div className="fi-card sticky top-[110px] p-3">
+    <aside className="hidden w-60 shrink-0 xl:block">
+      <div className="fi-card sticky top-28 p-3">
         {/* Logo */}
         {/* <div className="border-dark-500/50 flex h-16 items-center justify-center border-b lg:justify-start lg:px-6">
           <div className="flex items-center gap-3">
@@ -82,34 +80,28 @@ const Sidebar: React.FC<SidebarProps> = ({ pathname }) => {
 
         {navItems.map((item, index) => (
           <div key={`label-${index}`}>
-            <div className="mb-2 mt-2 px-2 text-[12px] font-[700] text-[#6b8096]">
-              {item.label}
-            </div>
+            <div className="mb-2 mt-2 px-2 text-[12px] font-bold text-[#6b8096]">{item.label}</div>
 
             {item?.subItems?.map((subItem) => {
               const isActive = pathname === subItem.link;
-              console.log(isActive,subItem.link,pathname,'sdfsdf')
               return (
                 <Link
                   href={`${subItem.link}`}
                   key={`menu-item-${subItem.id}`}
-                  className={`group relative mb-[3px] flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#97adbf] transition-all duration-200 hover:bg-white/[0.035] ${
+                  className={`group relative mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#97adbf] transition-all duration-200 hover:bg-white/[0.035] ${
                     isActive
-                      ? "bg-gradient-to-r from-purple-500/20 to-blue-500/10 text-purple-300 shadow-lg shadow-purple-500/5"
-                      : "text-text-secondary hover:text-text-primary hover:bg-dark-500/50"
+                      ? 'bg-linear-to-r from-purple-500/20 to-blue-500/10 text-purple-300 shadow-lg shadow-purple-500/5'
+                      : 'text-text-secondary hover:text-text-primary hover:bg-dark-500/50'
                   }`}
                 >
                   {isActive && (
                     <div className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-purple-400" />
                   )}
-               
 
                   <div className="flex w-full items-center" key={item.label}>
                     <span className="flex-1 text-right">{subItem?.label}</span>
                     {subItem.badge && (
-                      <span className="text-[11px] text-[#6f8396]">
-                        {subItem?.badge}
-                      </span>
+                      <span className="text-[11px] text-[#6f8396]">{subItem?.badge}</span>
                     )}
                   </div>
                   {item.badge && (
@@ -140,9 +132,7 @@ const Sidebar: React.FC<SidebarProps> = ({ pathname }) => {
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
               </svg>
             </div>
-            <h4 className="text-text-primary mb-1 text-sm font-semibold">
-              Upgrade to Pro
-            </h4>
+            <h4 className="text-text-primary mb-1 text-sm font-semibold">Upgrade to Pro</h4>
             <p className="text-text-muted mb-3 text-xs">
               Unlock all features and premium analytics
             </p>
@@ -159,12 +149,8 @@ const Sidebar: React.FC<SidebarProps> = ({ pathname }) => {
               JD
             </div>
             <div className="hidden min-w-0 lg:block">
-              <p className="text-text-primary truncate text-sm font-medium">
-                John Doe
-              </p>
-              <p className="text-text-muted truncate text-xs">
-                john@findash.io
-              </p>
+              <p className="text-text-primary truncate text-sm font-medium">John Doe</p>
+              <p className="text-text-muted truncate text-xs">john@findash.io</p>
             </div>
           </div>
         </div>

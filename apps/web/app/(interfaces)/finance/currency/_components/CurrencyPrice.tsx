@@ -11,9 +11,10 @@ const CurrencyPrice: React.FC = () => {
     <section>
       <div className="fi-card p-4">
         <HeaderSection title="قیمت های ارز / FX" />
-        <Suspense fallback={<CurrencyPriceList prices={} isSkeleton={true} />}>
+        {/* <Suspense fallback={<CurrencyPriceList prices={} isSkeleton={true} />}>
           <CurrencyPriceList prices={prices!} />
-        </Suspense>
+        </Suspense> */}
+        <CurrencyPriceList prices={prices!} />
 
         {/* <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-3">
           {prices?.indicators?.map((price) => (

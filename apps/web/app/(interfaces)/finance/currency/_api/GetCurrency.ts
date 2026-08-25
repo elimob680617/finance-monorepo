@@ -1,6 +1,6 @@
-import { readData } from "@/core/http-service";
-import { CurrencyPriceListType } from "../_types/currency.interface";
-import { useQuery } from "@tanstack/react-query";
+import { readData } from '@/core/http-service';
+import { CurrencyPriceListType } from '../_types/currency.interface';
+import { useQuery } from '@tanstack/react-query';
 
 // Currency Price Rate Api
 const getCurrencyPrice = (): Promise<CurrencyPriceListType> => {
@@ -10,7 +10,7 @@ const getCurrencyPrice = (): Promise<CurrencyPriceListType> => {
 
 export const useCurrencyPriceList = () => {
   const { data } = useQuery({
-    queryKey: ["currencyPrice"],
+    queryKey: ['currencyPrice'],
     queryFn: () => getCurrencyPrice(),
   });
   return { data };

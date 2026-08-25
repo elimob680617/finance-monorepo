@@ -9,7 +9,7 @@ export default async function GoldETFPage() {
       <div className="fi-card flex flex-wrap items-center justify-between gap-3 p-4">
         <div className="flex items-center gap-2 font-[800]">ماژول ETF طلا — Pro</div>
       </div>
-      {/* <GoldPrice /> */}
+      <GoldPrice />
       <GoldETFMarketDataTable />
       <GoldHeatMap />
       <GoldPlatformDataTable />
